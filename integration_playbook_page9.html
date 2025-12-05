@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Reflections | Integration Playbook</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0A2540;
+            --primary-blue: #1E5A8E;
+            --accent-teal: #2D9CDB;
+            --accent-gold: #C9A567;
+            --light-gray: #F7F9FB;
+            --medium-gray: #8B9AA5;
+            --text-dark: #1A1A1A;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 50%, var(--accent-teal) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: white;
+            padding: 60px;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--accent-teal), var(--accent-gold), var(--primary-blue), var(--accent-teal));
+        }
+
+        .page-number {
+            position: absolute;
+            top: 30px;
+            right: 60px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: var(--medium-gray);
+            font-weight: 300;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 300;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+
+        h1 strong {
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .quote-intro {
+            font-size: 1.3rem;
+            color: var(--primary-blue);
+            line-height: 1.7;
+            text-align: center;
+            font-style: italic;
+            max-width: 700px;
+            margin: 0 auto 50px;
+        }
+
+        h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .takeaways-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .takeaway {
+            background: var(--light-gray);
+            padding: 35px;
+            border-left: 6px solid var(--accent-teal);
+            transition: all 0.3s ease;
+        }
+
+        .takeaway:hover {
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transform: translateX(10px);
+        }
+
+        .takeaway:nth-child(2) {
+            border-left-color: var(--primary-blue);
+        }
+
+        .takeaway:nth-child(3) {
+            border-left-color: var(--accent-gold);
+        }
+
+        .takeaway-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-teal), var(--primary-blue));
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .takeaway h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+
+        .takeaway p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--text-dark);
+        }
+
+        .closing-message {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-blue));
+            color: white;
+            padding: 50px;
+            margin: 50px 0;
+            text-align: center;
+        }
+
+        .closing-message .final-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 400;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .closing-message .divider {
+            width: 80px;
+            height: 2px;
+            background: var(--accent-gold);
+            margin: 30px auto;
+        }
+
+        .closing-message .tagline {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .footer {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 2px solid var(--light-gray);
+        }
+
+        .footer p {
+            color: var(--medium-gray);
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+
+        /* Navigation Styles */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 50px;
+            padding-top: 40px;
+            border-top: 2px solid var(--light-gray);
+            gap: 20px;
+        }
+
+        .nav-button {
+            font-family: 'Work Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            padding: 14px 28px;
+            border: 2px solid var(--primary-blue);
+            background: white;
+            color: var(--primary-blue);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+            transition: left 0.3s ease;
+            z-index: 0;
+        }
+
+        .nav-button:hover::before {
+            left: 0;
+        }
+
+        .nav-button:hover {
+            color: white;
+            border-color: var(--accent-teal);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(29, 90, 142, 0.3);
+        }
+
+        .nav-button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .nav-button.index {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        .nav-button.index::before {
+            background: var(--accent-gold);
+        }
+
+        .nav-button.index:hover {
+            border-color: var(--accent-gold);
+        }
+
+        .nav-arrow {
+            position: relative;
+            z-index: 1;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-button:hover .nav-arrow.left {
+            transform: translateX(-5px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .container {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .header {
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .quote-intro {
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .takeaway {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+        .takeaway:nth-child(1) { animation-delay: 0.5s; }
+        .takeaway:nth-child(2) { animation-delay: 0.6s; }
+        .takeaway:nth-child(3) { animation-delay: 0.7s; }
+
+        .closing-message {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.9s both;
+        }
+
+        .footer {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 1.1s both;
+        }
+
+        .navigation {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 1.3s both;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 30px;
+            }
+            h1 {
+                font-size: 2.5rem;
+            }
+            .takeaway {
+                padding: 25px;
+            }
+            .navigation {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page-number">08</div>
+        
+        <div class="header">
+            <h1>Final <strong>Reflections</strong></h1>
+        </div>
+
+        <p class="quote-intro">
+            "Integration is not about merging organizations— it's about uniting people around a shared purpose."
+        </p>
+
+        <h2>🎯 Key Takeaways</h2>
+
+        <div class="takeaways-grid">
+            <div class="takeaway">
+                <span class="takeaway-number">1</span>
+                <h3>👥 Put People at the Center</h3>
+                <p>
+                    Every decision, every change, and every milestone should be evaluated through the lens of its impact on people. 
+                    When people feel valued and heard, integration succeeds.
+                </p>
+            </div>
+
+            <div class="takeaway">
+                <span class="takeaway-number">2</span>
+                <h3>🌉 Build Bridges, Not Barriers</h3>
+                <p>
+                    Focus on what unites rather than what divides. Cultural differences are opportunities for enrichment, 
+                    not obstacles to overcome.
+                </p>
+            </div>
+
+            <div class="takeaway">
+                <span class="takeaway-number">3</span>
+                <h3>🚀 Transform Change into Opportunity</h3>
+                <p>
+                    Integration is a chance to reimagine how things are done, to combine the best of both worlds, 
+                    and to emerge stronger together.
+                </p>
+            </div>
+        </div>
+
+        <div class="closing-message">
+            <p class="final-quote">
+                Because at the end of the day, organizations don't integrate—people do.
+            </p>
+            <div class="divider"></div>
+            <p class="tagline">The best of each, enriching each other</p>
+        </div>
+
+        <div class="footer">
+            <p><strong>Integration Playbook</strong> • Version 2.2 • 2025</p>
+            <p>A practical framework for successful affiliate integrations</p>
+        </div>
+
+        <div class="navigation">
+            <a href="integration_playbook_page8.html" class="nav-button">
+                <span class="nav-arrow left">←</span>
+                <span>Previous</span>
+            </a>
+            
+            <a href="index.html" class="nav-button index">
+                <span>Table of Contents</span>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

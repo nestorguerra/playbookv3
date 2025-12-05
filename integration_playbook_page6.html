@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pillar 2: Performance | Integration Playbook</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0A2540;
+            --primary-blue: #1E5A8E;
+            --accent-teal: #2D9CDB;
+            --accent-gold: #C9A567;
+            --light-gray: #F7F9FB;
+            --medium-gray: #8B9AA5;
+            --text-dark: #1A1A1A;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            background: white;
+            padding: 60px;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-teal), var(--accent-gold), var(--primary-blue));
+        }
+
+        .page-number {
+            position: absolute;
+            top: 30px;
+            right: 60px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: var(--medium-gray);
+            font-weight: 300;
+        }
+
+        .header {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .pillar-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, var(--accent-teal), var(--primary-blue));
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 300;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+
+        h1 strong {
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-teal), var(--primary-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .intro-text {
+            font-size: 1.1rem;
+            color: var(--medium-gray);
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin: 40px 0 25px 0;
+        }
+
+        p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+
+        .foundations-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .foundation-card {
+            background: var(--light-gray);
+            padding: 30px;
+            border-top: 4px solid var(--accent-teal);
+            transition: all 0.3s ease;
+        }
+
+        .foundation-card:nth-child(2) {
+            border-top-color: var(--primary-blue);
+        }
+
+        .foundation-card:nth-child(3) {
+            border-top-color: var(--accent-gold);
+        }
+
+        .foundation-card:hover {
+            background: white;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .foundation-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+
+        .foundation-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .foundation-card li {
+            padding-left: 20px;
+            position: relative;
+            margin-bottom: 10px;
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+
+        .foundation-card li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-teal);
+            font-weight: bold;
+        }
+
+        .synergies-section {
+            background: linear-gradient(135deg, rgba(45, 156, 219, 0.1), rgba(201, 165, 103, 0.1));
+            padding: 40px;
+            margin: 40px 0;
+        }
+
+        .synergies-section h2 {
+            margin-top: 0;
+        }
+
+        .synergies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .synergy-item {
+            background: white;
+            padding: 25px 20px;
+            text-align: center;
+            border: 2px solid var(--light-gray);
+            transition: all 0.3s ease;
+        }
+
+        .synergy-item:hover {
+            border-color: var(--accent-teal);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .synergy-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .synergy-title {
+            font-family: 'Work Sans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+
+        .warning-box {
+            background: rgba(201, 165, 103, 0.15);
+            padding: 25px;
+            border-left: 4px solid var(--accent-gold);
+            margin-top: 30px;
+        }
+
+        .warning-box p {
+            margin-bottom: 0;
+        }
+
+        /* Navigation Styles */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 50px;
+            padding-top: 40px;
+            border-top: 2px solid var(--light-gray);
+            gap: 20px;
+        }
+
+        .nav-button {
+            font-family: 'Work Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            padding: 14px 28px;
+            border: 2px solid var(--primary-blue);
+            background: white;
+            color: var(--primary-blue);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+            transition: left 0.3s ease;
+            z-index: 0;
+        }
+
+        .nav-button:hover::before {
+            left: 0;
+        }
+
+        .nav-button:hover {
+            color: white;
+            border-color: var(--accent-teal);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(29, 90, 142, 0.3);
+        }
+
+        .nav-button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .nav-button.index {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        .nav-button.index::before {
+            background: var(--accent-gold);
+        }
+
+        .nav-button.index:hover {
+            border-color: var(--accent-gold);
+        }
+
+        .nav-arrow {
+            position: relative;
+            z-index: 1;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-button:hover .nav-arrow.left {
+            transform: translateX(-5px);
+        }
+
+        .nav-button:hover .nav-arrow.right {
+            transform: translateX(5px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .container {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .header {
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .navigation {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 1.4s both;
+        }
+
+        @media (max-width: 900px) {
+            .foundations-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 30px;
+            }
+            h1 {
+                font-size: 2.2rem;
+            }
+            .synergies-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .navigation {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page-number">05</div>
+        
+        <div class="header">
+            <div class="pillar-badge">PILLAR 2</div>
+            <h1><strong>Performance</strong></h1>
+        </div>
+
+        <p class="intro-text">
+            Integration creates opportunities to leverage scale, share resources, and implement best practices. 
+            Synergies should emerge naturally from integration and be pursued strategically.
+        </p>
+
+        <h2>Foundations</h2>
+
+        <div class="foundations-grid">
+            <div class="foundation-card">
+                <h3>No Business Disruption</h3>
+                <ul>
+                    <li>Protect all revenue-generating activities</li>
+                    <li>Maintain customer relationships and service levels</li>
+                    <li>Ensure key stakeholders' engagement, particularly in the small country</li>
+                    <li>Ensure teams remain focused and productive, paying special attention to people managers and field force teams</li>
+                    <li>Monitor performance metrics closely</li>
+                    <li>Cross-functional collaboration to address potential business barriers in the short-term</li>
+                </ul>
+            </div>
+
+            <div class="foundation-card">
+                <h3>Aligned Execution</h3>
+                <ul>
+                    <li>Maintain unified messaging to stakeholders</li>
+                    <li>Incorporate best practices in real-time</li>
+                    <li>Align execution calendar</li>
+                    <li>Ensure operational excellence best practices implementation</li>
+                </ul>
+            </div>
+
+            <div class="foundation-card">
+                <h3>Critical Roles and Knowledge Protection</h3>
+                <ul>
+                    <li>Identify business-critical roles and ensure proper talent mapping</li>
+                    <li>Develop retention plans for key talents</li>
+                    <li>Ensure proper knowledge transfer, extending transition periods of exits when needed</li>
+                    <li>Promote cross-functional knowledge sharing, to diminish the level of risk</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="synergies-section">
+            <h2>Recommended Actions</h2>
+            
+            <p>
+                Focus on synergies that enhance performance and create value for customers:
+            </p>
+
+            <div class="synergies-grid">
+                <div class="synergy-item">
+                    <span class="synergy-icon">📋</span>
+                    <div class="synergy-title">Integrated Business Plans</div>
+                </div>
+
+                <div class="synergy-item">
+                    <span class="synergy-icon">📢</span>
+                    <div class="synergy-title">Common Promotional Materials</div>
+                </div>
+
+                <div class="synergy-item">
+                    <span class="synergy-icon">🤝</span>
+                    <div class="synergy-title">Joint Promotional and Educational Activities</div>
+                </div>
+
+                <div class="synergy-item">
+                    <span class="synergy-icon">🔬</span>
+                    <div class="synergy-title">Evidence Generation</div>
+                </div>
+
+                <div class="synergy-item">
+                    <span class="synergy-icon">✨</span>
+                    <div class="synergy-title">Best Practice Implementation</div>
+                </div>
+
+                <div class="synergy-item">
+                    <span class="synergy-icon">⚡</span>
+                    <div class="synergy-title">Operational Excellence</div>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <p><strong>Important:</strong> Don't force synergies that don't make business sense or compromise local market needs.</p>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <a href="integration_playbook_page5.html" class="nav-button">
+                <span class="nav-arrow left">←</span>
+                <span>Previous</span>
+            </a>
+            
+            <a href="index.html" class="nav-button index">
+                <span>Table of Contents</span>
+            </a>
+            
+            <a href="integration_playbook_page7.html" class="nav-button">
+                <span>Next</span>
+                <span class="nav-arrow right">→</span>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

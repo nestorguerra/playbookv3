@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduction | Integration Playbook</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0A2540;
+            --primary-blue: #1E5A8E;
+            --accent-teal: #2D9CDB;
+            --accent-gold: #C9A567;
+            --light-gray: #F7F9FB;
+            --medium-gray: #8B9AA5;
+            --text-dark: #1A1A1A;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: white;
+            padding: 60px;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-teal), var(--accent-gold), var(--primary-blue));
+        }
+
+        .page-number {
+            position: absolute;
+            top: 30px;
+            right: 60px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: var(--medium-gray);
+            font-weight: 300;
+        }
+
+        .header {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 300;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+
+        h1 strong {
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .content-section {
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            margin-top: 30px;
+        }
+
+        p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        .highlight-box {
+            background: var(--light-gray);
+            padding: 30px;
+            border-left: 4px solid var(--accent-teal);
+            margin: 30px 0;
+        }
+
+        .highlight-box h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+
+        .highlight-box p {
+            margin-bottom: 0;
+        }
+
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .philosophy-item {
+            padding: 15px;
+            background: white;
+            border: 2px solid var(--light-gray);
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .philosophy-item:hover {
+            border-color: var(--accent-teal);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .philosophy-item strong {
+            display: block;
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        ul {
+            margin: 20px 0;
+            padding-left: 30px;
+        }
+
+        li {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        /* Navigation Styles */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 50px;
+            padding-top: 40px;
+            border-top: 2px solid var(--light-gray);
+            gap: 20px;
+        }
+
+        .nav-button {
+            font-family: 'Work Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            padding: 14px 28px;
+            border: 2px solid var(--primary-blue);
+            background: white;
+            color: var(--primary-blue);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+            transition: left 0.3s ease;
+            z-index: 0;
+        }
+
+        .nav-button:hover::before {
+            left: 0;
+        }
+
+        .nav-button:hover {
+            color: white;
+            border-color: var(--accent-teal);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(29, 90, 142, 0.3);
+        }
+
+        .nav-button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .nav-button.index {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        .nav-button.index::before {
+            background: var(--accent-gold);
+        }
+
+        .nav-button.index:hover {
+            border-color: var(--accent-gold);
+        }
+
+        .nav-arrow {
+            position: relative;
+            z-index: 1;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-button:hover .nav-arrow.left {
+            transform: translateX(-5px);
+        }
+
+        .nav-button:hover .nav-arrow.right {
+            transform: translateX(5px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .container {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .header {
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .content-section {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .highlight-box {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .philosophy-grid {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.7s both;
+        }
+
+        .philosophy-item {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+        .philosophy-item:nth-child(1) { animation-delay: 0.8s; }
+        .philosophy-item:nth-child(2) { animation-delay: 0.9s; }
+        .philosophy-item:nth-child(3) { animation-delay: 1s; }
+        .philosophy-item:nth-child(4) { animation-delay: 1.1s; }
+
+        .navigation {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 1.4s both;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 30px;
+            }
+            h1 {
+                font-size: 2.2rem;
+            }
+            .philosophy-grid {
+                grid-template-columns: 1fr;
+            }
+            .navigation {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page-number">01</div>
+        
+        <div class="header">
+            <h1><strong>Introduction</strong></h1>
+        </div>
+
+        <div class="content-section">
+            <h2>Purpose of This Playbook</h2>
+            <p>
+                This Integration Playbook provides a comprehensive framework for successfully integrating 
+                affiliate operations at Gilead. It distills real-world experience into actionable principles, practical 
+                tools, and proven methodologies at Gilead that can be adapted to your specific case.
+            </p>
+        </div>
+
+        <div class="content-section">
+            <h2>When to Use This Playbook</h2>
+            <p>This framework is designed for scenarios requiring:</p>
+            <ul>
+                <li><strong>Full organizational integration</strong> (not merely coordination or collaboration)</li>
+                <li><strong>Structural unification</strong> with a single leadership team and operating model</li>
+                <li><strong>Cultural sensitivity</strong> when dealing with different languages, markets, or business environments</li>
+                <li><strong>Business continuity</strong> as a non-negotiable requirement throughout the process</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>What You'll Find in This Playbook</h2>
+            
+            <div class="philosophy-grid">
+                <div class="philosophy-item">
+                    <strong>Pre-Integration Assessment</strong>
+                    Guide to determine readiness, identify risks, and establish foundation
+                </div>
+                <div class="philosophy-item">
+                    <strong>Three Core Pillars</strong>
+                    People & Culture, Performance, and Processes
+                </div>
+                <div class="philosophy-item">
+                    <strong>Timeline & Milestones</strong>
+                    Phase-by-phase roadmap from announcement to full integration
+                </div>
+                <div class="philosophy-item">
+                    <strong>Integration Toolkit</strong>
+                    Practical checklists and actionable tools
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <a href="index.html" class="nav-button">
+                <span class="nav-arrow left">←</span>
+                <span>Index</span>
+            </a>
+            
+            <a href="index.html" class="nav-button index">
+                <span>Table of Contents</span>
+            </a>
+            
+            <a href="integration_playbook_page3.html" class="nav-button">
+                <span>Next</span>
+                <span class="nav-arrow right">→</span>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

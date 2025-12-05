@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actions Toolkit | Integration Playbook</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0A2540;
+            --primary-blue: #1E5A8E;
+            --accent-teal: #2D9CDB;
+            --accent-gold: #C9A567;
+            --light-gray: #F7F9FB;
+            --medium-gray: #8B9AA5;
+            --text-dark: #1A1A1A;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            background: white;
+            padding: 60px;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-teal), var(--accent-gold), var(--primary-blue));
+        }
+
+        .page-number {
+            position: absolute;
+            top: 30px;
+            right: 60px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: var(--medium-gray);
+            font-weight: 300;
+        }
+
+        .header {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 300;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+
+        h1 strong {
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .intro-text {
+            font-size: 1.1rem;
+            color: var(--medium-gray);
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .checklist-section {
+            background: var(--light-gray);
+            padding: 35px;
+            margin: 30px 0;
+            border-left: 6px solid var(--accent-teal);
+        }
+
+        .checklist-section:nth-child(odd) {
+            border-left-color: var(--primary-blue);
+        }
+
+        .checklist-section:nth-child(4) {
+            border-left-color: var(--accent-gold);
+        }
+
+        .checklist-section h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            padding: 12px 12px 12px 35px;
+            margin-bottom: 8px;
+            background: white;
+            position: relative;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .checklist li:hover {
+            background: rgba(45, 156, 219, 0.1);
+            transform: translateX(5px);
+        }
+
+        .checklist li::before {
+            content: '✓';
+            position: absolute;
+            left: 12px;
+            color: var(--accent-teal);
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        /* Navigation Styles */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 50px;
+            padding-top: 40px;
+            border-top: 2px solid var(--light-gray);
+            gap: 20px;
+        }
+
+        .nav-button {
+            font-family: 'Work Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            padding: 14px 28px;
+            border: 2px solid var(--primary-blue);
+            background: white;
+            color: var(--primary-blue);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+            transition: left 0.3s ease;
+            z-index: 0;
+        }
+
+        .nav-button:hover::before {
+            left: 0;
+        }
+
+        .nav-button:hover {
+            color: white;
+            border-color: var(--accent-teal);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(29, 90, 142, 0.3);
+        }
+
+        .nav-button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .nav-button.index {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        .nav-button.index::before {
+            background: var(--accent-gold);
+        }
+
+        .nav-button.index:hover {
+            border-color: var(--accent-gold);
+        }
+
+        .nav-arrow {
+            position: relative;
+            z-index: 1;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-button:hover .nav-arrow.left {
+            transform: translateX(-5px);
+        }
+
+        .nav-button:hover .nav-arrow.right {
+            transform: translateX(5px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .container {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .header {
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .checklist-section {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+        .checklist-section:nth-child(2) { animation-delay: 0.4s; }
+        .checklist-section:nth-child(3) { animation-delay: 0.6s; }
+        .checklist-section:nth-child(4) { animation-delay: 0.8s; }
+
+        .navigation {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 1.2s both;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 30px;
+            }
+            h1 {
+                font-size: 2.2rem;
+            }
+            .navigation {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="page-number">07</div>
+        
+        <div class="header">
+            <h1>Actions <strong>Toolkit</strong></h1>
+        </div>
+
+        <p class="intro-text">
+            Practical checklists and tools to guide your integration journey. You can use this as a starting point and adapt it to your specific context and needs.
+        </p>
+
+        <div class="checklist-section">
+            <h2>👥 People & Culture Checklist</h2>
+            <ul class="checklist">
+                <li>Establish integration team</li>
+                <li>Complete new organization chart and define role assignments</li>
+                <li>Align with HR and Employee Relations on "When" and "How" the new structure can be implemented</li>
+                <li>Define handover period length</li>
+                <li>Develop and schedule internal communication plan: unified narrative, build engagement plan (emails, all-hands meetings)</li>
+                <li>Schedule 1:1 meetings with impacted employees</li>
+                <li>Assess if cultural training for leadership and people managers is needed</li>
+                <li>Ensure proper talent mapping and engagement plan</li>
+                <li>Promote frequent interactions and visits from people leaders</li>
+                <li>Schedule first joint company meeting</li>
+            </ul>
+        </div>
+
+        <div class="checklist-section">
+            <h2>📈 Business Continuity Checklist</h2>
+            <ul class="checklist">
+                <li>Identify all business-critical roles</li>
+                <li>Define and schedule departure timing, adapting it to transition needs and knowledge protection</li>
+                <li>Identify key external stakeholders and define an engagement plan with a unified narrative</li>
+                <li>Monitor performance metrics closely throughout integration</li>
+                <li>Pursue synergies (plans of action, promotional materials, promotional and educational activities, data generation)</li>
+            </ul>
+        </div>
+
+        <div class="checklist-section">
+            <h2>⚙️ Process Harmonization Checklist</h2>
+            <ul class="checklist">
+                <li>Create harmonization working group</li>
+                <li>Map processes to be harmonized and assign a responsible person for each functional group of processes</li>
+                <li>Define harmonization calendar and prioritize processes based on business impact and risk</li>
+                <li>Define harmonization criteria</li>
+                <li>Provide clear implementation guidelines and easy access to information</li>
+                <li>Schedule training plan for new processes</li>
+                <li>Develop and implement monitoring plan</li>
+            </ul>
+        </div>
+
+        <div style="background: rgba(201, 165, 103, 0.15); padding: 25px; border-left: 4px solid var(--accent-gold); margin: 30px 0;">
+            <p style="margin-bottom: 0; font-style: italic; color: var(--primary-blue);">
+                Integration is an ongoing journey. You need to periodically review, refine, adjust and evolve.
+            </p>
+        </div>
+
+        <div class="navigation">
+            <a href="integration_playbook_page7.html" class="nav-button">
+                <span class="nav-arrow left">←</span>
+                <span>Previous</span>
+            </a>
+            
+            <a href="index.html" class="nav-button index">
+                <span>Table of Contents</span>
+            </a>
+            
+            <a href="integration_playbook_page9.html" class="nav-button">
+                <span>Next</span>
+                <span class="nav-arrow right">→</span>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
